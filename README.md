@@ -8,7 +8,7 @@ Three ESP32 boards mounted onto the walls in a 13x13ft room it captures CSI from
 
 
 How it works:
-The firmware part has each board join the WIFI network it enables CSI captures and forwards the raw CSI bytes over UDP. The data collection, stand in each zone for a few minutes while the collector saves labeled samples. The live inference the server keeps on the newest CSI per board classifies at 5 HZ and smooths prediction with a sticky majority vote.
+The firmware part has each board join the WIFI network it enables CSI captures and forwards the raw CSI bytes over UDP. The data collection, stand in each zone for a few minutes while the collector saves labeled samples. The live inference the server keeps on the newest CSI per board classifies at 5 HZ.
 
 Engineering decisions and what I learned:
 1. Geometry did not work but pattern recognition did. My first version of this i tried to estimate positions from signal strength with a weighted centroid like indoor GPS. It failed pretty badly and switching to classifying what area looks like in a stand point from the firmware is what made the tracking work.
