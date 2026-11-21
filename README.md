@@ -27,7 +27,7 @@ ESP32-S3, C (ESP-IDF), Python, NumPy, scikit-learn, joblib
 
 
 Running it:
-Flash the firmware to each board. Set your WiFi credentials and your PC's IP in main/.
+Flash the firmware to each board. Set your WiFi credentials and your PC's IP in collect and live/.
 Collect data: python ominous_collect.py and record each zone.
 Train: python ominous_train.py
 Run live: python ominous_live.py, then open http://localhost:8080
