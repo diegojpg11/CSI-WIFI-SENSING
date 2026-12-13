@@ -1,3 +1,4 @@
+
 import socket
 import math
 import json
@@ -10,10 +11,10 @@ import threading
 # model on the file it produces (csi_data.jsonl).
 # ============================================================
 
-# Replace these with your boards' IP addresses (shown in the serial monitor at boot)
-RX1_IP = "192.168.x.x"  # RX-1 board IP
-RX2_IP = "192.168.x.x"  # RX-2 board IP
-RX3_IP = "192.168.x.x"  # RX-3 board IP
+# REDACTED: Replace with your own local ESP32-S3 IP addresses.
+RX1_IP = "YOUR_BOARD_1_IP"
+RX2_IP = "YOUR_BOARD_2_IP"
+RX3_IP = "YOUR_BOARD_3_IP"
 ALL_BOARDS = [RX1_IP, RX2_IP, RX3_IP]
 
 # The spots you'll walk between. Edit these names to match your room.
@@ -89,9 +90,11 @@ def snapshot(fh):
         if now - last_print > 2.0:
             missing = [ip for ip in ALL_BOARDS if latest[ip] is None]
             if missing:
-                print(" ...waiting on board(s): " + ", ".join(missing) + " (check it's powered / on WiFi)")
+                print("   ...waiting on board(s): " + ", ".join(missing) +
+                      "  (check it's powered / on WiFi)")
             else:
-                print(" ..." + str(samples_this_zone) + " samples for '" + str(current_zone) + "'")
+                print("   ..." + str(samples_this_zone) + " samples for '" +
+                      str(current_zone) + "'")
             last_print = now
 
 fh = open(OUTPUT_FILE, "a")
