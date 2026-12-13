@@ -1,3 +1,4 @@
+
 import json
 import numpy as np
 from collections import Counter
@@ -29,6 +30,7 @@ print("Per zone:", dict(Counter(r["zone"] for r in rows)))
 # --- 2) pick a fixed subcarrier length per board (the most common one) ---
 def vec_len(r):
     return (len(r["b0"]), len(r["b1"]), len(r["b2"]))
+
 target = Counter(vec_len(r) for r in rows).most_common(1)[0][0]
 print("Using subcarrier lengths (b0,b1,b2):", target)
 
@@ -44,6 +46,7 @@ for r in rows:
     feat = fix(r["b0"], target[0]) + fix(r["b1"], target[1]) + fix(r["b2"], target[2])
     X.append(feat)
     y.append(r["zone"])
+
 X = np.array(X, dtype=float)
 y = np.array(y)
 
@@ -54,6 +57,7 @@ Xs = scaler.fit_transform(X)
 # --- 5) split, train ---
 Xtr, Xte, ytr, yte = train_test_split(
     Xs, y, test_size=0.25, random_state=0, stratify=y)
+
 clf = KNeighborsClassifier(n_neighbors=15, weights="distance")
 clf.fit(Xtr, ytr)
 
@@ -67,6 +71,8 @@ print("order:", labels)
 print(confusion_matrix(yte, pred, labels=labels))
 
 # --- 7) save everything the live step needs ---
-joblib.dump({"clf": clf, "scaler": scaler, "lengths": target, "zones": labels}, MODEL_FILE)
-
+joblib.dump(
+    {"clf": clf, "scaler": scaler, "lengths": target, "zones": labels},
+    MODEL_FILE
+)
 print("\nSaved model to " + MODEL_FILE)
